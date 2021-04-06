@@ -19,7 +19,7 @@ class TransactionAdapter extends TypeAdapter<Transaction> {
     return Transaction(
       from: fields[0] as String,
       to: fields[1] as String,
-      domsAmount: fields[4] as String,
+      domsAmount: fields[4] as BigInt,
       date: fields[3] as DateTime,
     );
   }
