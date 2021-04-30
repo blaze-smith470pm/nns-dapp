@@ -5,6 +5,7 @@ import 'package:dfinity_wallet/ui/transaction/wallet/transaction_done_widget.dar
 import 'package:intl/intl.dart';
 
 import '../../dfinity.dart';
+import 'cycle_calculator.dart';
 
 
 class ConfirmCyclesPurchase extends StatelessWidget {
@@ -17,8 +18,6 @@ class ConfirmCyclesPurchase extends StatelessWidget {
     required this.origin,
     required this.destination})
       : super(key: key);
-
-  double get numCycles => amount * 50;
 
   @override
   Widget build(BuildContext context) {
@@ -60,7 +59,7 @@ class ConfirmCyclesPurchase extends StatelessWidget {
                         ),
                       ),
                       Container(
-                        padding: EdgeInsets.only(left: 24, right: 24, top: 48),
+                        padding: EdgeInsets.only(left: 24, right: 24),
                         child: Text(
                             "converted to"
                         ),
@@ -75,7 +74,7 @@ class ConfirmCyclesPurchase extends StatelessWidget {
                             children: [
                               Text(
                                 NumberFormat("###,###.########", "en_US")
-                                    .format(numCycles),
+                                    .format(CycleCalculator.icpToCycles(amount)),
                                 style: TextStyle(color: AppColors.white,
                                     fontFamily: Fonts.circularBold,
                                     fontSize: 50),
