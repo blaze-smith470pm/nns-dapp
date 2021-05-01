@@ -6,6 +6,8 @@ import 'package:dfinity_wallet/ui/transaction/create_transaction_overlay.dart';
 import '../../dfinity.dart';
 import 'new_canister_cycles_widget.dart';
 
+
+
 class CanisterNameWidget extends StatelessWidget {
   ValidatedTextField nameField = ValidatedTextField("Canister Name",
       validations: [StringFieldValidation.minimumLength(2)]);
@@ -45,10 +47,10 @@ class CanisterNameWidget extends StatelessWidget {
               child: ValidFieldsSubmitButton(
                 child: Text("Confirm Name"),
                 onPressed: () async {
-                  NewTransactionOverlay.of(context).pushPage(
+                  WizardOverlay.of(context).pushPage(
                       "Select ICP Origin",
                       SelectCyclesOriginWidget(onSelected: (account, context) {
-                    NewTransactionOverlay.of(context).pushPage(
+                    WizardOverlay.of(context).pushPage(
                         "Enter Amount",
                         NewCanisterCyclesAmountWidget(
                           origin: account,

@@ -24,7 +24,7 @@ class SelectAccountTransactionTypeWidget extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               buildButton(context, "Send", "Send ICP to another account", () {
-                NewTransactionOverlay.of(context).pushPage("Destination Account", SelectDestinationAccountPage(
+                WizardOverlay.of(context).pushPage("Destination Account", SelectDestinationAccountPage(
                   source: source,
                 ));
               }),
@@ -32,7 +32,7 @@ class SelectAccountTransactionTypeWidget extends StatelessWidget {
               buildButton(context, "Convert", "Convert ICP into cycles to power canisters", () {}),
               SmallFormDivider(),
               buildButton(context, "Stake", "Stake ICP in a neuron to participate in governance", () {
-                NewTransactionOverlay.of(context).pushPage("Stake Neuron", StakeNeuronPage(source: source));
+                WizardOverlay.of(context).pushPage("Stake Neuron", StakeNeuronPage(source: source));
               }),
               SizedBox(height: 50,)
             ],
