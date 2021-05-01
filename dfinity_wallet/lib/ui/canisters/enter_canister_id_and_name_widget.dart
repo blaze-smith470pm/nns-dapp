@@ -54,7 +54,7 @@ class EnterCanisterIdAndNameWidget extends StatelessWidget {
               child: ValidFieldsSubmitButton(
                 child: Text("Attach Canister"),
                 onPressed: () async {
-                  final canister = Canister.demo(nameField.currentValue, idField.currentValue);
+                  final canister = Canister.demo(nameField.currentValue, idField.currentValue, context.randomUUID());
                   canister.cyclesAdded = CycleCalculator.icpToCycles(random.nextInt(1000).toDouble()).toInt();
                   await context.icApi.hiveBoxes.canisters.put(idField.currentValue, canister);
                   await context.performLoading(() => 2.seconds.delay);
