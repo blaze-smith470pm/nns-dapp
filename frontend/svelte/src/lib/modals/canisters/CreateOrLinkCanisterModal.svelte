@@ -1,13 +1,18 @@
 <script lang="ts">
-  import { onMount, tick } from "svelte";
+  import { createEventDispatcher, onMount, tick } from "svelte";
   import SelectAccount from "../../components/accounts/SelectAccount.svelte";
   import AttachCanister from "../../components/canisters/AttachCanister.svelte";
   import ConfirmCyclesCanister from "../../components/canisters/ConfirmCyclesCanister.svelte";
   import SelectCyclesCanister from "../../components/canisters/SelectCyclesCanister.svelte";
   import SelectNewCanisterType from "../../components/canisters/SelectNewCanisterType.svelte";
-  import { getIcpToCyclesExchangeRate } from "../../services/canisters.services";
+  import {
+    createCanister,
+    getIcpToCyclesExchangeRate,
+  } from "../../services/canisters.services";
+  import { startBusy, stopBusy } from "../../stores/busy.store";
   import { i18n } from "../../stores/i18n";
   import type { Step, Steps } from "../../stores/steps.state";
+  import { toastsStore } from "../../stores/toasts.store";
   import type { Account } from "../../types/account";
   import type { CreateOrLinkType } from "../../types/canisters";
   import WizardModal from "../WizardModal.svelte";
@@ -79,12 +84,37 @@
   const selectAmount = () => {
     modal.next();
   };
+
+  const dispatcher = createEventDispatcher();
+  const create = async () => {
+    // Edge case, should not happen
+    if (amount === undefined || account === undefined) {
+      toastsStore.error({
+        labelKey: "error.unknown",
+      });
+      return;
+    }
+    startBusy({
+      initiator: "create-canister",
+    });
+    const { success } = await createCanister({
+      amount,
+      fromSubAccount: account.subAccount,
+    });
+    stopBusy("create-canister");
+    if (success) {
+      toastsStore.success({
+        labelKey: "canisters.create_canister_success",
+      });
+      dispatcher("nnsClose");
+    }
+  };
 </script>
 
 <WizardModal {steps} bind:currentStep bind:this={modal} on:nnsClose>
   <svelte:fragment slot="title"
     ><span data-tid="create-link-canister-modal-title"
-      >{currentStep?.title ?? $i18n.accounts.add_account}</span
+      >{currentStep?.title ?? $i18n.canisters.add_canister}</span
     ></svelte:fragment
   >
   <svelte:fragment>
@@ -106,13 +136,16 @@
         bind:amount
         on:nnsClose
         on:nnsSelectAmount={selectAmount}
-      />
+      >
+        <p>{$i18n.canisters.minimum_cycles_text}</p>
+      </SelectCyclesCanister>
     {/if}
     {#if currentStep?.name === "ConfirmCycles" && amount !== undefined && account !== undefined}
       <ConfirmCyclesCanister
         {account}
         {icpToCyclesRatio}
         {amount}
+        on:nnsConfirm={create}
         on:nnsClose
       />
     {/if}
