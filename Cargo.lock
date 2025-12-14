@@ -1682,12 +1682,24 @@ dependencies = [
 ]
 
 [[package]]
+name = "ic-btc-interface"
+version = "0.3.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "4209c650d166815b01336cbbab6310f44895a0fa6571a952b6a84097e5fd87ae"
+dependencies = [
+ "candid",
+ "datasize",
+ "serde",
+ "serde_bytes",
+]
+
+[[package]]
 name = "ic-btc-replica-types"
 version = "0.9.0"
 source = "git+https://github.com/dfinity/ic?rev=release-2025-08-14_03-27-base#1db8f933fdadc81a90e7db2389b081e21263a9b6"
 dependencies = [
  "candid",
- "ic-btc-interface",
+ "ic-btc-interface 0.2.3",
  "ic-error-types",
  "ic-protobuf",
  "serde",
@@ -2259,7 +2271,7 @@ source = "git+https://github.com/dfinity/ic?rev=release-2025-08-14_03-27-base#1d
 dependencies = [
  "candid",
  "ic-base-types",
- "ic-btc-interface",
+ "ic-btc-interface 0.2.3",
  "ic-btc-replica-types",
  "ic-error-types",
  "ic-protobuf",
@@ -4487,7 +4499,7 @@ dependencies = [
  "dfn_core",
  "hex",
  "ic-base-types",
- "ic-btc-interface",
+ "ic-btc-interface 0.3.0",
  "ic-cdk",
  "ic-crypto-sha2",
  "ic-management-canister-types",
